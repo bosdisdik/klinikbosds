@@ -309,7 +309,7 @@
   .gerbang-kotak label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
   .gerbang-kotak input,.gerbang-kotak select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:15px;background:var(--surface,#fff);color:var(--text,#123)}
   .gerbang-kotak button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:11px;background:#0b5ed7;color:#fff;font-size:15.5px;font-weight:800;cursor:pointer}
-  .gerbang-salah{color:#c0392b;font-size:14px;font-weight:700;margin-top:10px;min-height:18px}
+  .gerbang-salah{color:#c0392b;font-size:15px;font-weight:800;margin-top:14px;min-height:18px;text-align:center;line-height:1.6}
 </style>
 </head>
 <body>
@@ -1240,12 +1240,12 @@
     var kec = document.getElementById("gerbang-kecamatan").value;
     var tim = document.getElementById("gerbang-teknis").value;
     var salah = document.getElementById("gerbang-salah");
-    if (!/^\d{8}$/.test(npsn)) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
-    if (!kec) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
-    if (!tim) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
-    if (!(npsn in dbNpsn)) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
-    if (daftarKecamatan[dbNpsn[npsn]] !== kec) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
-    if (pasangan[kec] !== tim) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (!/^\d{8}$/.test(npsn)) { salah.innerHTML = "WARNING!!!<br>ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (!kec) { salah.innerHTML = "WARNING!!!<br>ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (!tim) { salah.innerHTML = "WARNING!!!<br>ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (!(npsn in dbNpsn)) { salah.innerHTML = "WARNING!!!<br>ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (daftarKecamatan[dbNpsn[npsn]] !== kec) { salah.innerHTML = "WARNING!!!<br>ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (pasangan[kec] !== tim) { salah.innerHTML = "WARNING!!!<br>ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
     try { localStorage.setItem("klinikbosds-akses-v2", npsn + "|" + kec + "|" + tim); } catch(e) {}
     gerbang.hidden = true;
     document.body.style.overflow = "";
@@ -1257,7 +1257,7 @@
   document.getElementById("gerbang-admin-masuk").addEventListener("click", function(){
     var kode = document.getElementById("gerbang-kode-admin").value.trim();
     var salah = document.getElementById("gerbang-salah");
-    if (kode !== "klinikbos123") { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (kode !== "klinikbos123") { salah.innerHTML = "WARNING!!!<br>ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
     try { localStorage.setItem("klinikbosds-akses-v2", "admin-dinas"); } catch(e) {}
     gerbang.hidden = true;
     document.body.style.overflow = "";
