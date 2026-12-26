@@ -1240,12 +1240,12 @@
     var kec = document.getElementById("gerbang-kecamatan").value;
     var tim = document.getElementById("gerbang-teknis").value;
     var salah = document.getElementById("gerbang-salah");
-    if (!/^\d{8}$/.test(npsn)) { salah.textContent = "NPSN harus diisi 8 angka."; return; }
-    if (!kec) { salah.textContent = "Silakan pilih nama kecamatan sekolah Bapak/Ibu."; return; }
-    if (!tim) { salah.textContent = "Silakan pilih nama Tim Teknis BOS pendamping kecamatan Bapak/Ibu."; return; }
-    if (!(npsn in dbNpsn)) { salah.textContent = "NPSN tidak ditemukan. Periksa kembali NPSN sekolah Bapak/Ibu."; return; }
-    if (daftarKecamatan[dbNpsn[npsn]] !== kec) { salah.textContent = "Kecamatan tidak sesuai dengan NPSN sekolah Bapak/Ibu. Periksa kembali pilihan kecamatannya."; return; }
-    if (pasangan[kec] !== tim) { salah.textContent = "Nama Tim Teknis BOS tidak sesuai dengan kecamatan yang dipilih. Periksa kembali pembagian tugas teknisnya."; return; }
+    if (!/^\d{8}$/.test(npsn)) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (!kec) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (!tim) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (!(npsn in dbNpsn)) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (daftarKecamatan[dbNpsn[npsn]] !== kec) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
+    if (pasangan[kec] !== tim) { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
     try { localStorage.setItem("klinikbosds-akses-v2", npsn + "|" + kec + "|" + tim); } catch(e) {}
     gerbang.hidden = true;
     document.body.style.overflow = "";
@@ -1257,7 +1257,7 @@
   document.getElementById("gerbang-admin-masuk").addEventListener("click", function(){
     var kode = document.getElementById("gerbang-kode-admin").value.trim();
     var salah = document.getElementById("gerbang-salah");
-    if (kode !== "klinikbos123") { salah.textContent = "Kode Admin Dinas salah."; return; }
+    if (kode !== "klinikbos123") { salah.textContent = "ANDA TIDAK PUNYA AKSES MASUK KE PORTAL"; return; }
     try { localStorage.setItem("klinikbosds-akses-v2", "admin-dinas"); } catch(e) {}
     gerbang.hidden = true;
     document.body.style.overflow = "";
