@@ -1207,6 +1207,12 @@
     <label for="gerbang-teknis">Nama Tim Teknis BOS Pendamping Kecamatan</label>
     <select id="gerbang-teknis"><option value="">-- Pilih Nama Tim Teknis BOS --</option><option value="Ayuni Irmalinda, SE">Ayuni Irmalinda, SE</option><option value="Budi S. Busran, ST">Budi S. Busran, ST</option><option value="Dian Setiawan, S.Kom">Dian Setiawan, S.Kom</option><option value="Dimas Sampurno, S.Kom">Dimas Sampurno, S.Kom</option><option value="Harfis Saputra, ST">Harfis Saputra, ST</option><option value="M. Ilham Syukron, SH">M. Ilham Syukron, SH</option><option value="Nori Karisa Siahaan, S.Ak">Nori Karisa Siahaan, S.Ak</option><option value="Syahra Puji Lestari, SE">Syahra Puji Lestari, SE</option></select>
     <button type="button" id="gerbang-masuk">Masuk ke Portal</button>
+    <button type="button" id="gerbang-admin" style="background:#fff;color:#0b5ed7;border:2px solid #0b5ed7;margin-top:10px">Masuk sebagai Admin Dinas</button>
+    <div id="gerbang-admin-kotak" hidden>
+      <label for="gerbang-kode-admin">Kode Admin Dinas</label>
+      <input id="gerbang-kode-admin" type="password" placeholder="Masukkan kode admin">
+      <button type="button" id="gerbang-admin-masuk">Masuk sebagai Admin</button>
+    </div>
     <div class="gerbang-salah" id="gerbang-salah"></div>
   </div>
 </div>
@@ -1224,7 +1230,7 @@
     "STM Hilir":"Syahra Puji Lestari, SE","STM Hulu":"Syahra Puji Lestari, SE"
   };
   var gerbang = document.getElementById("gerbang-akses");
-  try { if (localStorage.getItem("klinikbosds-akses")) return; } catch(e) {}
+  try { if (localStorage.getItem("klinikbosds-akses-v2")) return; } catch(e) {}
   gerbang.hidden = false;
   document.body.style.overflow = "hidden";
   document.getElementById("gerbang-masuk").addEventListener("click", function(){
@@ -1236,7 +1242,19 @@
     if (!kec) { salah.textContent = "Silakan pilih nama kecamatan sekolah Bapak/Ibu."; return; }
     if (!tim) { salah.textContent = "Silakan pilih nama Tim Teknis BOS pendamping kecamatan Bapak/Ibu."; return; }
     if (pasangan[kec] !== tim) { salah.textContent = "Nama Tim Teknis BOS tidak sesuai dengan kecamatan yang dipilih. Periksa kembali pembagian tugas teknisnya."; return; }
-    try { localStorage.setItem("klinikbosds-akses", npsn + "|" + kec + "|" + tim); } catch(e) {}
+    try { localStorage.setItem("klinikbosds-akses-v2", npsn + "|" + kec + "|" + tim); } catch(e) {}
+    gerbang.hidden = true;
+    document.body.style.overflow = "";
+  });
+  document.getElementById("gerbang-admin").addEventListener("click", function(){
+    document.getElementById("gerbang-admin-kotak").hidden = false;
+    document.getElementById("gerbang-kode-admin").focus();
+  });
+  document.getElementById("gerbang-admin-masuk").addEventListener("click", function(){
+    var kode = document.getElementById("gerbang-kode-admin").value.trim();
+    var salah = document.getElementById("gerbang-salah");
+    if (kode !== "klinikbos123") { salah.textContent = "Kode Admin Dinas salah."; return; }
+    try { localStorage.setItem("klinikbosds-akses-v2", "admin-dinas"); } catch(e) {}
     gerbang.hidden = true;
     document.body.style.overflow = "";
   });
